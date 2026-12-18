@@ -45,7 +45,7 @@
       },
       {
         "view": "mergeFiles.project",
-        "contents": "Save the whole project to one file.\nTip: add a .mergeignore file to your project root to leave out files and folders."
+        "contents": "Save the project to one file.\nTip: add a .mergeignore file to your project root to leave out files and folders."
       }
     ],
     "commands": [
@@ -79,7 +79,7 @@
       },
       {
         "command": "mergeFiles.saveProject",
-        "title": "Save Whole Project to File",
+        "title": "Save Project to File",
         "icon": "$(repo)"
       }
     ],

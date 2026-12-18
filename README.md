@@ -28,11 +28,11 @@ Hand-pick what you want to send.
 - Use the title bar buttons to **copy** the merged text to the clipboard, **save** it to a file, or **clear** the basket.
 - Binary files and files over 200 KB are skipped.
 
-### Whole Project
+### Project
 
 Merge everything in one click.
 
-- Click **Save Whole Project to File** in the section's title bar and choose where to save.
+- Click **Save Project to File** in the section's title bar and choose where to save.
 - In a git project, only files **tracked by git** are included. Without git, all files are included except `.git` and `node_modules`.
 - Binary files and symlinks are skipped, and so are the output file and `.mergeignore` itself.
 - When it finishes it shows the number of files and a rough token estimate (characters ÷ 4).
@@ -42,7 +42,7 @@ Tracked files are merged whatever their name or size, so make sure no secrets (s
 
 #### Tip: .mergeignore
 
-Add a `.mergeignore` file to your project root to leave files and folders out of the whole-project merge. It uses `.gitignore` syntax:
+Add a `.mergeignore` file to your project root to leave files and folders out of the project merge. It uses `.gitignore` syntax:
 
 ```
 package-lock.json
