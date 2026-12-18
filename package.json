@@ -2,7 +2,7 @@
   "name": "merge-files",
   "displayName": "Merge Files for AI",
   "description": "Collect files and code snippets in a basket and merge them into one text for AI chats.",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "publisher": "local",
   "license": "MIT",
   "repository": {
@@ -28,7 +28,13 @@
       "mergeFiles": [
         {
           "id": "mergeFiles.basket",
-          "name": "Basket"
+          "name": "Basket",
+          "initialSize": 3
+        },
+        {
+          "id": "mergeFiles.project",
+          "name": "Project",
+          "initialSize": 1
         }
       ]
     },
@@ -36,6 +42,10 @@
       {
         "view": "mergeFiles.basket",
         "contents": "The basket is empty.\nRight-click files or folders in the Explorer and choose \"Add to Merge Basket\"."
+      },
+      {
+        "view": "mergeFiles.project",
+        "contents": "Save the whole project to one file.\nTip: add a .mergeignore file to your project root to leave out files and folders."
       }
     ],
     "commands": [
@@ -66,6 +76,11 @@
         "command": "mergeFiles.save",
         "title": "Save Basket to File",
         "icon": "$(save)"
+      },
+      {
+        "command": "mergeFiles.saveProject",
+        "title": "Save Whole Project to File",
+        "icon": "$(repo)"
       }
     ],
     "menus": {
@@ -86,6 +101,13 @@
           "group": "navigation"
         }
       ],
+      "view/item/context": [
+        {
+          "command": "mergeFiles.remove",
+          "when": "view == mergeFiles.basket",
+          "group": "inline"
+        }
+      ],
       "view/title": [
         {
           "command": "mergeFiles.copy",
@@ -101,13 +123,11 @@
           "command": "mergeFiles.clear",
           "when": "view == mergeFiles.basket",
           "group": "navigation@3"
-        }
-      ],
-      "view/item/context": [
+        },
         {
-          "command": "mergeFiles.remove",
-          "when": "view == mergeFiles.basket",
-          "group": "inline"
+          "command": "mergeFiles.saveProject",
+          "when": "view == mergeFiles.project",
+          "group": "navigation@1"
         }
       ]
     }
@@ -115,6 +135,9 @@
   "scripts": {
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./"
+  },
+  "dependencies": {
+    "ignore": "^5.3.0"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",

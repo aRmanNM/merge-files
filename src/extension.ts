@@ -1,4 +1,5 @@
 import * as vscode from 'vscode';
+import { registerSaveProject } from './project';
 
 const IGNORED = new Set(['node_modules', '.git', 'dist', 'build', 'out']);
 const MAX_SIZE = 200 * 1024; // skip files bigger than 200 KB
@@ -255,6 +256,7 @@ export function activate(context: vscode.ExtensionContext) {
   });
 
   context.subscriptions.push(view, addFiles, addSelection, remove, clear, copy, save);
+  context.subscriptions.push(registerSaveProject());
 }
 
 export function deactivate() { }
